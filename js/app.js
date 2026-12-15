@@ -168,6 +168,7 @@ function App() {
         <div className="flex items-center gap-3">
           {save.bookmark && screen !== "reader" && <button onClick={() => setScreen("resume")} title="Bookmarked chapter" aria-label="Bookmarked chapter">
             <BookmarkIcon size={15} filled color="var(--gold-glow)" /></button>}
+          <a href="caesar-deck.html" className="hcg-mono" style={{ fontSize: 11, color: "var(--gold-glow)", textDecoration: "underline" }} title="Try the Caesar Deck pilot">Caesar Deck</a>
           <span className="hcg-mono" style={{ fontSize: 11, color: "var(--parchment-dim)" }}>{Object.keys(cards).length}/{ALL_CHARACTER_IDS.length}</span>
           <button onClick={resetAll} className="hcg-mono" style={{ fontSize: 10, color: "var(--hair)" }} title="Reset progress">RESET</button>
         </div>

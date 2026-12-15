@@ -1,0 +1,103 @@
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#191713"><title>The Caesar Deck · Codex Antiquus</title>
+<style>
+:root{color-scheme:dark;--bg:#191713;--panel:#242019;--line:#514432;--text:#f8eed8;--muted:#d1c1a3;--gold:#f0c877;--green:#b8dfb9}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#332618 0,var(--bg) 440px);color:var(--text);font:16px/1.5 system-ui,sans-serif}button,input,textarea{font:inherit}a{color:var(--gold)}main,header{max-width:1050px;margin:auto;padding:0 24px}header{padding-top:30px}h1,h2,h3{font-family:Georgia,serif;line-height:1.06;margin:.25em 0 .45em}h1{font-size:clamp(3rem,9vw,6.4rem);letter-spacing:-.055em}h2{font-size:2rem}h3{font-size:1.35rem}.kicker{font-size:.73rem;text-transform:uppercase;letter-spacing:.18em;color:var(--gold);font-weight:750}p{margin:.5em 0 .85em}.muted,small{color:var(--muted)}nav,.row{display:flex;flex-wrap:wrap;gap:9px;align-items:center}nav{margin:24px 0 20px;padding-bottom:14px;border-bottom:1px solid var(--line)}button,.btn{cursor:pointer;display:inline-flex;align-items:center;justify-content:center;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:8px 13px;background:#30281f;color:var(--text);text-decoration:none;font-weight:650}button:hover,.btn:hover{border-color:var(--gold)}[aria-pressed=true],.primary{background:var(--gold);color:#231a11;border-color:var(--gold)}:focus-visible{outline:3px solid #a8dfef;outline-offset:3px}.panel,.card{padding:18px;background:var(--panel);border:1px solid var(--line);border-radius:15px}.panel{margin:14px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:12px;margin:14px 0}.card{display:flex;flex-direction:column;align-items:start}.card p{flex:1}.tag{font-size:.83rem;font-weight:700;color:var(--gold)}.status{min-height:1.5em;color:var(--green)}textarea,input{max-width:100%;background:#171511;border:1px solid var(--line);color:var(--text);border-radius:9px;padding:9px}textarea{width:100%;min-height:4rem}.timeline{display:flex;overflow:auto;gap:8px;align-items:center;padding:12px 4px 16px}.timeline span{border-inline:1px solid var(--line);padding:8px;min-width:6rem;text-align:center;font-family:Georgia,serif}.timeline button{white-space:nowrap}.hand{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.map{position:relative;min-height:clamp(220px,52vw,470px);background:#233b3a;border:1px solid var(--line);border-radius:14px;overflow:hidden}.map svg{position:absolute;width:100%;height:100%}.pin{position:absolute;transform:translate(-50%,-50%);border-radius:50%;width:44px;height:44px;padding:0;background:#292016;color:var(--gold);border-color:var(--gold)}.pin[aria-pressed=true]{background:var(--gold);color:#231a11;z-index:2}.source{font-size:.86rem}footer{margin:26px 0;color:var(--muted);font-size:.85rem}@media(max-width:540px){header,main{padding-inline:14px}.panel,.card{padding:13px}.pin{width:44px;height:44px}}
+</style></head><body>
+<header><a class="kicker" href="./">← Codex Antiquus</a><p class="kicker">History Campaign pilot · The late Republic</p><h1>The Caesar Deck</h1><p>Learn in conversation. Bring the moments worth remembering back here.</p></header>
+<main><nav aria-label="Caesar Deck"></nav><div class="status" id="status" role="status"></div><section id="view" aria-label="Deck view"></section><footer>Pilot progress is saved in this browser, separate from your existing Codex. No account or cross-device sync yet. BCE counts down towards CE.</footer></main>
+<script>
+'use strict';
+const intro='https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Caesar/Gallic_War/Introduction%2A.html';
+const wars='https://histos.org/documents/2017AA07Ramsey-RaaflaubChronologicalTables.pdf';
+const ox='https://academic.oup.com/edited-volume/38684/chapter/335914224';
+const brit='https://academic.oup.com/edited-volume/40223/chapter/345917708';
+const place={
+ Rome:[12.49,41.90],Gaul:[4.50,46.05],Kent:[1.40,51.18],Carrhae:[39.03,36.87],Alesia:[4.50,47.54],
+ Rubicon:[12.40,44.08],Pharsalus:[22.38,39.30],Thapsus:[11.04,35.63],Munda:[-5.05,37.24]
+};
+const cards=[
+['alliance','Caesar allies with Pompey and Crassus',60,'Rome','People,Empires','Three rivals can get more from cooperating than from blocking each other. This was an informal alliance, not a new public office.',intro],
+['consul','Caesar’s first consulship',59,'Rome','People,Empires','The consulship gave Caesar the platform to pass legislation and secure a provincial command.',intro],
+['gaul','Caesar campaigns against the Helvetii',58,'Gaul','Campaigns','A migration in Gaul became the first major campaign of his new command. The map shows the region, not the battlefield.',wars],
+['britain-one','Caesar’s first expedition to Britain',55,'Kent','Campaigns','A limited crossing, not the beginning of permanent Roman occupation.',brit],
+['britain-two','Caesar returns to Britain',54,'Kent','Campaigns','He came back with a larger force and left without annexing the island.',brit],
+['carrhae','Crassus is defeated at Carrhae',53,'Carrhae','People,Campaigns,Empires','Meanwhile, a Roman army met disaster against Parthia. Think about what losing Crassus did to the balance at home.',ox],
+['alesia','Vercingetorix surrenders at Alesia',52,'Alesia','Campaigns','Caesar faced forces inside the siege lines and a relief army outside them.',ox],
+['rubicon','Caesar crosses the Rubicon',49,'Rubicon','People,Campaigns,Empires','A provincial commander brings soldiers into Italy. Which options are still open to him, and to the Senate?',intro],
+['pharsalus','Caesar defeats Pompey at Pharsalus',48,'Pharsalus','People,Campaigns','Pompey’s defeat in Greece drove him to flee to Egypt.',ox],
+['thapsus','Caesar wins at Thapsus',46,'Thapsus','Campaigns,Empires','Defeating Pompeian forces in North Africa did not yet end the civil war.',wars],
+['munda','Caesar wins at Munda',45,'Munda','Campaigns','One of the last battles of Caesar’s civil war, in southern Spain. Exact site disputed; the pin is regional.',wars],
+['ides','Caesar is assassinated',44,'Rome','People,Empires','The conspirators removed a dictator, but they did not restore lasting stability to the Republic.',ox]
+].map(([id,title,year,where,lenses,cue,source])=>({id,title,year,where,lenses:lenses.split(','),cue,source}));
+const byId=Object.fromEntries(cards.map(c=>[c.id,c]));
+const known=k=>typeof k==='string'&&Object.hasOwn(byId,k);
+const format=c=>c.year+' BCE';
+const key='codex-caesar-pilot-v1', day=86400000;
+let save={coins:{},notes:[]};
+try{const x=JSON.parse(localStorage.getItem(key));if(x&&x.coins&&Array.isArray(x.notes))save=x}catch{}
+let view='Coins', lens='All', pin=null, quizId=null, feedback=null, reverse=null, game=null, pending=[], unknown=[], hashPreview=false;
+const $=s=>document.querySelector(s);
+function make(tag,t,cl){const e=document.createElement(tag);if(t!==undefined)e.textContent=t;if(cl)e.className=cl;return e}
+function add(parent,tag,t,cl){const e=make(tag,t,cl);parent.append(e);return e}
+function button(parent,t,fn,cl,pressed){const b=add(parent,'button',t,cl);b.type='button';b.addEventListener('click',fn);if(pressed!==undefined)b.setAttribute('aria-pressed',pressed);return b}
+function link(parent,t,href,cl){const a=add(parent,'a',t,cl);a.href=href;return a}
+function say(s=''){ $('#status').textContent=s }
+function persist(){try{localStorage.setItem(key,JSON.stringify(save));return true}catch{say('This browser blocked saving. Your changes are available until you close this page.');return false}}
+function go(name){view=name;say();render()}
+function bank(ids){const fresh=ids.filter(id=>known(id)&&!Object.hasOwn(save.coins,id));for(const id of fresh)save.coins[id]={level:0,due:Date.now()};const ok=persist();render();if(ok)say(fresh.length?fresh.length+' coin'+(fresh.length===1?'':'s')+' banked.':'Already banked. Nothing duplicated.')}
+const ranked=['Collected','Bronze','Silver','Gold','Diamond'];
+function card(parent,c,showDate=true){const x=add(parent,'article',undefined,'card');const coin=save.coins[c.id];add(x,'span',(coin?ranked[coin.level]+' · ':'')+c.where,'tag');add(x,'h3',c.title);if(showDate)add(x,'small',format(c));add(x,'p',c.cue);const row=add(x,'div',undefined,'row');link(row,'Source',c.source,'source');if(!coin)button(row,'Bank coin',()=>bank([c.id]));return x}
+function coins(root){const p=add(root,'div',undefined,'panel');add(p,'h2',Object.keys(save.coins).length+' / '+cards.length+' coins banked');add(p,'p','Bank a moment you’ve discussed. Use Timeline to practise the order and Year Drop to prove you know the year.','muted');const r=add(p,'div',undefined,'row');
+for(const l of ['All','People','Campaigns','Empires'])button(r,l,()=>{lens=l;render()},null,lens===l);
+if(lens!=='All'){
+ const angles={People:['Who could Caesar still trust?','Follow his alliances, rivals and the people who shaped his choices.'],Campaigns:['What would you do with the army?','Follow why he crossed seas and borders, and what each campaign changed.'],Empires:['Could Rome absorb one man’s power?','Follow the offices, institutions and consequences for the Republic.']};
+ add(p,'h3',angles[lens][0]);add(p,'p',angles[lens][1]);
+}
+const grid=add(root,'div',undefined,'grid');cards.filter(c=>lens==='All'||c.lenses.includes(lens)).forEach(c=>card(grid,c))}
+function recall(root){
+ const now=Date.now(), owned=cards.filter(c=>save.coins[c.id]), due=owned.filter(c=>save.coins[c.id].due<=now).sort((a,b)=>save.coins[a.id].due-save.coins[b.id].due);
+ const p=add(root,'div',undefined,'panel');add(p,'span','COLD RECALL · '+due.length+' DUE','kicker');add(p,'h2','Year Drop');
+ if(reverse){
+  const c=byId[reverse.id];add(p,'h3',format(c));add(p,'p','What happened this year? What had just happened, or was about to happen? Say it before you reveal.');
+  if(reverse.reveal){add(p,'p',c.title+' · '+c.cue);const i=cards.indexOf(c);for(const other of [cards[i-1],cards[i+1]].filter(Boolean))add(p,'p',format(other)+' · '+other.title,'muted');link(p,'Check source',c.source,'source')}
+  const r=add(p,'div',undefined,'row');if(!reverse.reveal)button(r,'Reveal anchors',()=>{reverse.reveal=true;render()},'primary');button(r,'Back to Year Drop',()=>{reverse=null;render()});return
+ }
+ if(!feedback&&!quizId){add(p,'p',!owned.length?'Bank a coin first. The question will show the event, not the answer.':due.length?'No multiple choice. Just you and the year.':'You’re caught up. Extra practice won’t advance a coin before its review is due.');if(owned.length){const r=add(p,'div',undefined,'row');button(r,due.length?'Start recall':'Practise anyway',()=>{quizId=(due[0]||owned[0]).id;render();$('#year').focus()},'primary');button(r,'Give me a year',()=>{reverse={id:shuffle(owned)[0].id,reveal:false};render()})}return}
+ const c=byId[feedback?.id||quizId];add(p,'h3',c.title);
+ if(feedback){add(p,'p',feedback.correct?'Correct: '+format(c)+'.':'It was '+format(c)+'. Your coin stays banked.');add(p,'p',c.cue);link(p,'Check source',c.source,'source');const r=add(p,'div',undefined,'row');button(r,'Next',()=>{const next=due.find(k=>k.id!==c.id);feedback=null;quizId=next?.id||null;render();$('#year')?.focus()},'primary');return}
+ const f=add(p,'form',undefined,'row'), lab=add(f,'label','Year (BCE)');lab.htmlFor='year';const input=add(f,'input');input.id='year';input.inputMode='numeric';input.required=true;input.pattern='[0-9]{1,4}';input.size=6;input.autocomplete='off';const submit=add(f,'button','Check','primary');submit.type='submit';f.addEventListener('submit',ev=>{ev.preventDefault();const correct=Number(input.value)===c.year;const old=save.coins[c.id],t=Date.now();if(!correct){old.level=Math.max(0,old.level-1);old.due=t+10*60000}else if(old.due<=t){old.level=Math.min(4,old.level+1);old.due=t+[0,1,3,7,21][old.level]*day}feedback={id:c.id,correct};quizId=null;render();persist()})
+}
+function shuffle(xs){const a=xs.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function startGame(n){const d=shuffle(cards);game={line:[d.shift(),d.shift()].sort((a,b)=>b.year-a.year),hands:Array.from({length:n},()=>d.splice(0,5)),turn:0,pick:null,winner:null,msg:'',n};render()}
+function placeCard(i){const g=game;if(!g||!g.pick||g.winner!==null)return;const hand=g.hands[g.turn], c=hand.find(x=>x.id===g.pick);if(!c)return;const prev=g.line[i-1], next=g.line[i];if((!prev||prev.year>c.year)&&(!next||next.year<c.year)){
+g.line.splice(i,0,c);hand.splice(hand.indexOf(c),1);g.msg='Placed: '+c.title+'.';if(!hand.length)g.winner=g.turn;
+}else g.msg='Not there. That coin stays in the hand.';g.pick=null;if(g.winner===null)g.turn=(g.turn+1)%g.n;render()}
+function timeline(root){const p=add(root,'div',undefined,'panel');add(p,'h2','Timeline');add(p,'p','Pick a coin, then tap a gap. A wrong guess stays in your hand. First to empty their hand wins. No years on the board.','muted');
+ if(!game){const r=add(p,'div',undefined,'row');button(r,'Two players · pass & play',()=>startGame(2),'primary');button(r,'Practise solo',()=>startGame(1));return}
+ const g=game;add(p,'p',g.winner===null?(g.n===1?'Your hand':'Player '+(g.turn+1)+'’s hand'):(g.n===1?'Deck cleared!':'Player '+(g.winner+1)+' wins.'));if(g.msg)add(p,'p',g.msg,'tag');
+ if(g.winner===null){const h=add(p,'div',undefined,'hand');for(const c of g.hands[g.turn])button(h,c.title,()=>{g.pick=c.id;render()},null,c.id===g.pick)}
+ const line=add(p,'div',undefined,'timeline');line.setAttribute('aria-label','Timeline from earliest to latest');for(let i=0;i<=g.line.length;i++){if(g.pick&&g.winner===null){const b=button(line,i===0?'← Before':i===g.line.length?'After →':'+ Here',()=>placeCard(i));b.setAttribute('aria-label',i===0?'Before '+g.line[0].title:i===g.line.length?'After '+g.line[i-1].title:'Between '+g.line[i-1].title+' and '+g.line[i].title)}if(g.line[i])add(line,'span',g.line[i].title)}
+ button(p,'End round',()=>{game=null;render()})
+}
+function atlas(root){const p=add(root,'div',undefined,'panel');add(p,'h2','Atlas');add(p,'p','Tap a region to see its coins. Schematic map; some locations are approximate.','muted');
+ const m=add(p,'div',undefined,'map');m.innerHTML='<svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none"><path fill="#544c35" d="M0 0H100V59L92 60 81 59 74 64 72 62 63 67 57 62 53 63 53 70 47 69 49 63 45 55 42 51 39 49 38 51 42 61 39 66 35 55 31 47 27 43 24 49 18 50 17 55 15 65 8 72 1 69 0 62V50L9 45 13 36 19 30 20 23 14 22 11 18 14 12 11 6 7 6 7 0Z"/><path fill="#544c35" d="M0 84L13 76 18 73 28 78 31 75 40 81 52 85 61 84 68 88 74 83 83 78 89 68 95 61 100 61V100H0Z"/></svg>';
+ const entries=Object.entries(place);
+ entries.forEach(([name,[lon,lat]],i)=>{
+ const b=button(m,String(i+1),()=>{pin=name;render();$('#region')?.focus()},'pin',name===pin);b.setAttribute('aria-label',name);b.style.left=(7+(lon+5.1)/44.2*85)+'%';b.style.top='calc('+(10+(52-lat)/17*78)+'% + '+({Alesia:-22,Gaul:20,Rubicon:-12,Rome:10}[name]||0)+'px)';
+ });
+ const r=add(p,'div',undefined,'row');r.style.marginTop='12px';
+ for(const [name] of entries)button(r,name,()=>{pin=name;render();$('#region')?.focus()},null,name===pin);
+ if(pin){const h=add(p,'h3',pin);h.id='region';h.tabIndex=-1;const [lon,lat]=place[pin];link(p,'Open geographic map','https://www.openstreetmap.org/?mlat='+lat+'&mlon='+lon+'#map=8/'+lat+'/'+lon,'source');const grid=add(p,'div',undefined,'grid');cards.filter(c=>c.where===pin).forEach(c=>card(grid,c))}
+}
+function parse(raw){const parts=raw.trim().split(/[\s,]+/).filter(Boolean);return [[...new Set(parts.filter(known))],[...new Set(parts.filter(t=>!known(t)))]]}
+function ingest(root){const p=add(root,'div',undefined,'panel');add(p,'h2','Bank a chat');add(p,'p','Ask your History Campaign chat to bank the events you discussed. Open the link it gives you, or paste the short event IDs below. Review before adding.','muted');
+ const helper=add(p,'details');add(helper,'summary','Prompt for your History Campaign chat');const prompt='When I say “Bank that”, match only events actually discussed to these Caesar Deck IDs: '+cards.map(c=>c.id+' ('+c.title+')').join('; ')+'. Give me one link: https://trileodan.github.io/codex-antiquus/caesar-deck.html#bank=ID1,ID2 (replace placeholders with matching IDs). If nothing matches, say so. Never invent a date or ID.';
+ add(helper,'p',prompt);button(helper,'Copy chat prompt',async()=>{try{await navigator.clipboard.writeText(prompt);say('Prompt copied.')}catch{say('Clipboard unavailable. Select and copy the prompt above.')}});
+ const f=add(p,'form');const lab=add(f,'label','Event IDs');lab.htmlFor='ids';const inp=add(f,'textarea');inp.id='ids';inp.placeholder='rubicon, pharsalus';const preview=add(f,'button','Preview coins');preview.type='submit';f.addEventListener('submit',e=>{e.preventDefault();[pending,unknown]=parse(inp.value);hashPreview=false;render()});
+ if(unknown.length)add(p,'p','Not in the verified deck: '+unknown.join(', ')+'. Nothing unverified is added to a game or quiz.','tag');
+ if(pending.length){add(p,'h3','Ready to bank');const ul=add(p,'ul');pending.forEach(id=>add(ul,'li',byId[id].title+(save.coins[id]?' (already banked)':'')));button(p,'Bank '+pending.length+' coin'+(pending.length===1?'':'s'),()=>{const ids=pending;pending=[];unknown=[];if(hashPreview){history.replaceState(null,'',location.pathname+location.search);hashPreview=false}bank(ids)},'primary')}
+ const n=add(root,'div',undefined,'panel');add(n,'h3','Outside the starter deck?');add(n,'p','Save a short note or source link privately. Notes are not scored or added to Timeline until a later deck update verifies them.','muted');const form=add(n,'form');const l=add(form,'label','Event or source note');l.htmlFor='note';const field=add(form,'textarea');field.id='note';field.required=true;field.maxLength=700;const b=add(form,'button','Keep note');b.type='submit';form.addEventListener('submit',ev=>{ev.preventDefault();const val=field.value.trim();if(!val)return;if(!save.notes.includes(val))save.notes.push(val);const ok=persist();render();if(ok)say('Note saved. It won’t affect scores.')});if(save.notes.length){const ul=add(n,'ul');save.notes.forEach(s=>add(ul,'li',s))}
+}
+function render(){const nav=$('nav');nav.replaceChildren();for(const name of ['Coins','Timeline','Year Drop','Atlas','Bank from chat'])button(nav,name,()=>go(name),null,view===name);const root=$('#view');root.replaceChildren();({'Coins':coins,'Timeline':timeline,'Year Drop':recall,'Atlas':atlas,'Bank from chat':ingest})[view](root)}
+function receive(){if(/^#bank=/.test(location.hash)){let raw=location.hash.slice(6,706);try{raw=decodeURIComponent(raw)}catch{}[pending,unknown]=parse(raw);hashPreview=true;view='Bank from chat'}render()}
+window.addEventListener('hashchange',receive);receive();
+</script></body></html>
